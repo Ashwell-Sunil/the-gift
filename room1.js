@@ -7618,7 +7618,7 @@
     const hunting = (state.eventPhase === "warning" || state.eventPhase === "santa_hunt"
       || state.r2SantaPhase === "hunting" || state.r2SantaPhase === "door3_ambush"
       || state.upSantaPhase === "chase");
-    const horrorVol = (isPlay && !isOut) ? (hunting ? 0.58 : 0.50) : 0.0;
+    const horrorVol = (isPlay && !isOut) ? (hunting ? 0.16 : 0.08) : 0.0;
     audio.setLoop("horror", horrorVol, 0.55);
 
     // 1) Walking on wooden floor indoors or snow outside
