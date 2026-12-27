@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GIFT — Room 1</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v6.2c0 3.7-2.6 6.3-6.4 6.3-2.9 0-4.9-1.3-6.3-3.7l-1.9-3.1a1.5 1.5 0 0 1 2.5-1.6L9 13.8V11Z" fill="#fff3dc" stroke="#161412" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="r1-item-label" class="hidden"></div>
+    <div id="hint-banner"></div>
+    <div id="interact-prompt" class="hidden"></div>
+    <div id="subtitle-box" class="hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="room1-hud" class="hidden" aria-hidden="true">
+    <div id="r1-top-left">
+      <div id="r1-top-row">
+        <div id="r1-day">DAY 1</div>
+        <div id="r1-stance" title="Standing (C to crouch)" aria-label="Standing">
+          <svg id="r1-stance-stand" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="4.2" r="2.2"/>
+            <path d="M9.5 7.4h5a1.4 1.4 0 0 1 1.4 1.4v5.2h-1.6V10h-.7v11h-1.5v-5.8h-.4V21h-1.5V10h-.7v4H8.1V8.8a1.4 1.4 0 0 1 1.4-1.4z"/>
+          </svg>
+          <svg id="r1-stance-crouch" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="13.2" cy="9.2" r="2.1"/>
+            <path d="M10.8 12.2h4.2c.8 0 1.4.6 1.4 1.4v2.6h-1.6v-2h-.8l1.6 3.5-1.1 3.3h-1.6l.9-2.8-1.4-2.2-1.8 2.4V21H9v-3.5l2-3-.4-1.4c-.3-.6.1-1.3.2-1.5z"/>
+          </svg>
+        </div>
+      </div>
+      <div id="r1-objective">Search the room.</div>
+    </div>
+    <div id="r1-timer" class="hidden">
+      <div class="r1-timer-row">
+        <span id="r1-timer-label">TIME LEFT</span>
+        <span id="r1-timer-paused" class="hidden">PAUSED</span>
+      </div>
+      <div id="r1-timer-value">00:30</div>
+      <div class="r1-timer-bar"><i id="r1-timer-fill"></i></div>
+    </div>
+    <button type="button" id="r1-info-btn" title="Controls (I)" aria-label="Controls">i</button>
+    <div id="r1-controls-panel" class="hidden" role="dialog" aria-label="Controls">
+      <div class="r1-ctrl-title">CONTROLS</div>
+      <div class="r1-ctrl-list">
+        <div class="r1-ctrl-row"><kbd>W A S D</kbd><span>Move</span></div>
+        <div class="r1-ctrl-row"><kbd>Mouse</kbd><span>Look around</span></div>
+        <div class="r1-ctrl-row"><kbd>E</kbd><span>Interact / Pick up / Hide</span></div>
+        <div class="r1-ctrl-row"><kbd>C</kbd><span>Crouch / Stand</span></div>
+        <div class="r1-ctrl-row"><kbd>F</kbd><span>Lantern On / Off</span></div>
+        <div class="r1-ctrl-row"><kbd>1 2 3</kbd><span>Equip item in hand</span></div>
+        <div class="r1-ctrl-row"><kbd>4 5</kbd><span>Read Note / Code</span></div>
+        <div class="r1-ctrl-row"><kbd>Q</kbd><span>Drop / Throw held item</span></div>
+        <div class="r1-ctrl-row"><kbd>Click</kbd><span>Throw Santa Toy</span></div>
+        <div class="r1-ctrl-row"><kbd>I</kbd><span>Toggle controls</span></div>
+      </div>
+    </div>
+    <div id="r1-warning" class="hidden">
+      <div id="r1-warning-title">HE'S COMING</div>
+      <div id="r1-warning-text">Turn off the lantern (F) and hide under the bed (E)</div>
+      <div id="r1-warning-count">5.0</div>
+      <div class="r1-warning-box"><i id="r1-warning-fill"></i></div>
+    </div>
+    <div id="r1-inventory">
+      <div class="r1-inv-slots">
+        <button type="button" class="r1-slot" id="r1-slot-1" data-slot="0"><span class="r1-slot-num">1</span><img class="r1-slot-img hidden" alt="" /><span class="r1-slot-name"></span></button>
+        <button type="button" class="r1-slot" id="r1-slot-2" data-slot="1"><span class="r1-slot-num">2</span><img class="r1-slot-img hidden" alt="" /><span class="r1-slot-name"></span></button>
+        <button type="button" class="r1-slot" id="r1-slot-3" data-slot="2"><span class="r1-slot-num">3</span><img class="r1-slot-img hidden" alt="" /><span class="r1-slot-name"></span></button>
+      </div>
+      <div id="r1-paper-slots" class="r1-paper-slots hidden">
+        <button type="button" class="r1-slot r1-paper-slot hidden" id="r1-paper-note" title="Read Noel's Letter (4)">
+          <span class="r1-slot-num">4</span>
+          <img class="r1-slot-img hidden" alt="" />
+          <span class="r1-slot-name">Note</span>
+        </button>
+        <button type="button" class="r1-slot r1-paper-slot hidden" id="r1-paper-code" title="Read Code (5)">
+          <span class="r1-slot-num">5</span>
+          <img class="r1-slot-img hidden" alt="" />
+          <span class="r1-slot-name">Code</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="r1-paper-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="r1-paper-title">
+    <div id="r1-paper-backdrop"></div>
+    <div id="r1-paper-sheet" class="r1-paper-sheet">
+      <div class="r1-paper-head">
+        <span class="r1-paper-paused">PAUSED — READING</span>
+        <span id="r1-paper-title">LETTER</span>
+      </div>
+      <div id="r1-paper-body"></div>
+      <div class="r1-paper-foot">
+        <button type="button" id="r1-paper-close">Close (E / Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="room-hit-flash" aria-hidden="true"></div>
+  <div id="room-fade" aria-hidden="true"></div>
+
+  <div id="day-screen" class="hidden" aria-live="polite">
+    <div class="day-card">
+      <p class="day-eyebrow">THE GIFT</p>
+      <h2 id="day-title">DAY 1</h2>
+      <p id="day-sub">THE BASEMENT</p>
+      <div id="day-bar"><i id="day-bar-fill"></i></div>
+      <button id="day-continue" type="button">Continue</button>
+    </div>
+  </div>
+
+  <div id="room-complete" class="hidden" aria-live="polite">
+    <p class="rc-eyebrow">THE DOOR OPENS</p>
+    <h2>ROOM 1 COMPLETE</h2>
+    <div class="rc-buttons">
+      <button id="rc-replay-room" type="button">Replay Room 1</button>
+      <button id="rc-replay-opening" type="button">Restart Day 1</button>
+    </div>
+  </div>
+
+  <div id="game-over" class="hidden" aria-live="polite">
+    <p class="rc-eyebrow go-eyebrow">DAY 5</p>
+    <h2>GAME OVER</h2>
+    <p class="go-sub">Your 5 days are up.</p>
+    <div class="rc-buttons">
+      <button id="go-try-again" type="button">Try Again</button>
+      <button id="go-start-over" type="button">Start Over</button>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="room_textures.js"></script>
+  <script src="room1.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById("game-canvas");
+      const hudEl = document.getElementById("hud");
+      const crosshairEl = document.getElementById("crosshair");
+      const hintEl = document.getElementById("hint-banner");
+      const promptEl = document.getElementById("interact-prompt");
+      const subtitleEl = document.getElementById("subtitle-box");
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const room1 = window.GiftRoom1.create({
+        renderer,
+        setHudVisible(show) {
+          if (show) {
+            hudEl.classList.remove("hidden");
+            crosshairEl.classList.remove("hidden");
+          } else {
+            hudEl.classList.add("hidden");
+          }
+        },
+        setPrompt(text) {
+          if (!text) {
+            promptEl.classList.add("hidden");
+            promptEl.textContent = "";
+          } else {
+            hudEl.classList.remove("hidden");
+            promptEl.textContent = text;
+            promptEl.classList.remove("hidden");
+          }
+        },
+        setHint(text) {
+          if (!text) {
+            hintEl.classList.remove("visible");
+            hintEl.textContent = "";
+          } else {
+            hudEl.classList.remove("hidden");
+            hintEl.textContent = text;
+            hintEl.classList.add("visible");
+          }
+        },
+        setSubtitle(speaker, speakerClass, line) {
+          if (!line) {
+            subtitleEl.classList.add("hidden");
+            subtitleEl.textContent = "";
+            return;
+          }
+          hudEl.classList.remove("hidden");
+          subtitleEl.textContent = "";
+          if (speakerClass === "speaker-me" || speakerClass === "thought" || speaker === "Me") {
+            const th = document.createElement("span");
+            th.className = "thought-text";
+            th.textContent = line;
+            subtitleEl.appendChild(th);
+          } else {
+            const sp = document.createElement("span");
+            sp.className = "speaker " + (speakerClass || "");
+            sp.textContent = speaker + ":";
+            subtitleEl.appendChild(sp);
+            subtitleEl.appendChild(document.createTextNode(' "' + line + '"'));
+          }
+          subtitleEl.classList.remove("hidden");
+        },
+        onReplayOpening() {
+          room1.beginDay(1);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      room1.beginDay(1);
+
+      let last = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        if (!document.hidden) room1.update(dt, now);
+        room1.render(renderer);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

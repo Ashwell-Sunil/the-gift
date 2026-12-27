@@ -1,0 +1,13 @@
+# Local backups and Blender source files
+backup_*/
+*.blend
+*.blend1
+
+# Huge offline-only bundles (not needed for HTTP/Vercel)
+assets/glb_bundle.js
+assets/room_bundle.js
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

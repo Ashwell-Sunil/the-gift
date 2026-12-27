@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE GIFT — Room 3 (Upstairs Blockout)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="hud">
+    <div id="crosshair" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-3.5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v6.2c0 3.7-2.6 6.3-6.4 6.3-2.9 0-4.9-1.3-6.3-3.7l-1.9-3.1a1.5 1.5 0 0 1 2.5-1.6L9 13.8V11Z" fill="#fff3dc" stroke="#161412" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="r1-item-label" class="hidden"></div>
+  </div>
+
+  <div id="room1-hud">
+    <div id="r1-top-left">
+      <div id="r1-day">UPSTAIRS BLOCKOUT</div>
+      <div id="r1-objective">Room 2 Balcony &rarr; Upstairs Hall</div>
+    </div>
+    <button type="button" id="r1-info-btn" title="Controls (I)" aria-label="Controls">i</button>
+    <div id="r1-controls-panel" class="hidden" role="dialog" aria-label="Controls">
+      <div class="r1-ctrl-title">CONTROLS</div>
+      <div class="r1-ctrl-list">
+        <div class="r1-ctrl-row"><kbd>W A S D</kbd><span>Move</span></div>
+        <div class="r1-ctrl-row"><kbd>Shift</kbd><span>Move faster</span></div>
+        <div class="r1-ctrl-row"><kbd>Mouse</kbd><span>Look around (click to lock)</span></div>
+        <div class="r1-ctrl-row"><kbd>Space / C</kbd><span>Fly up / down (top view)</span></div>
+        <div class="r1-ctrl-row"><kbd>E</kbd><span>Open / close doors</span></div>
+        <div class="r1-ctrl-row"><kbd>R</kbd><span>Reset position</span></div>
+        <div class="r1-ctrl-row"><kbd>I</kbd><span>Toggle controls</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="room_textures.js"></script>
+  <script src="room3.js"></script>
+</body>
+</html>
