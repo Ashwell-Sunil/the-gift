@@ -7598,6 +7598,7 @@
   function updateAudioLoops() {
     if (!active || !built || (phase !== "play" && phase !== "complete")) {
       audio.setWalking(null, false);
+      audio.setLoop("horror", 0.0, 0.35);
       audio.setLoop("tv_static", 0.0, 0.20);
       audio.setLoop("fire_crackle", 0.0, 0.25);
       audio.setLoop("train_loop", 0.0, 0.25);
@@ -7612,6 +7613,13 @@
     const isPlay = phase === "play";
     const isOut = !!state.inOutside;
     const isUp = !!(state.inUpstairs || py >= 1.85) && !isOut;
+
+    // 0) Scary vocal horror ambiance indoors (Room 1, Room 2, Upstairs; intensifies when hunted)
+    const hunting = (state.eventPhase === "warning" || state.eventPhase === "santa_hunt"
+      || state.r2SantaPhase === "hunting" || state.r2SantaPhase === "door3_ambush"
+      || state.upSantaPhase === "chase");
+    const horrorVol = (isPlay && !isOut) ? (hunting ? 0.42 : ((isUp || state.inRoom2) ? 0.20 : 0.16)) : 0.0;
+    audio.setLoop("horror", horrorVol, 0.55);
 
     // 1) Walking on wooden floor indoors or snow outside
     const walkOn = isPlay && !!player.isWalking;
